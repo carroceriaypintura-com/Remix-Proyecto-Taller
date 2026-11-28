@@ -27,6 +27,42 @@ export const BUSINESS_INFO = {
 // Original photographs supplied by the workshop owner.
 export const REAL_WORK_PHOTOS = [
   {
+    id: 'jeep-vino-frente',
+    src: '/assets/workshop/jeep-vino-frente.jpg',
+    title: 'Jeep color vino — de frente',
+    titleEn: 'Burgundy Jeep — front view',
+    desc: 'Jeep color vino de frente.',
+    descEn: 'Burgundy Jeep from the front.',
+    category: 'Vehículos',
+  },
+  {
+    id: 'yukon-blanca-lona-genesis',
+    src: '/assets/workshop/yukon-blanca-lona-genesis.jpg',
+    title: 'GMC Yukon blanca frente a la lona “Detallado de Carros Génesis”',
+    titleEn: 'White GMC Yukon in front of the “Detallado de Carros Génesis” banner',
+    desc: 'GMC Yukon blanca frente a la lona “Detallado de Carros Génesis”.',
+    descEn: 'White GMC Yukon in front of the “Detallado de Carros Génesis” banner.',
+    category: 'Vehículos',
+  },
+  {
+    id: 'tahoe-negra-lona-genesis',
+    src: '/assets/workshop/tahoe-negra-lona-genesis.jpg',
+    title: 'Tahoe negra frente a la lona Génesis',
+    titleEn: 'Black Tahoe in front of the Génesis banner',
+    desc: 'Tahoe negra frente a la lona Génesis.',
+    descEn: 'Black Tahoe in front of the Génesis banner.',
+    category: 'Taller',
+  },
+  {
+    id: 'silverado-blanca-cofre-abierto',
+    src: '/assets/workshop/silverado-blanca-cofre-abierto.jpg',
+    title: 'Silverado blanca con el cofre abierto en el taller',
+    titleEn: 'White Silverado with the hood open at the workshop',
+    desc: 'Silverado blanca con el cofre abierto en el taller.',
+    descEn: 'White Silverado with the hood open at the workshop.',
+    category: 'Taller',
+  },
+  {
     id: 'gmc-frente-danado',
     src: '/assets/workshop/gmc-frente-danado.jpg',
     title: 'GMC — frente con daño',
