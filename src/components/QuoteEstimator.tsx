@@ -348,8 +348,8 @@ _Hola, envío mis datos para una valoración personalizada de mi auto en José Z
                     aria-pressed={isSelected}
                     className={`p-3.5 rounded-2xl border text-left text-xs transition-all cursor-pointer relative ${
                       isSelected
-                        ? 'bg-amber-400 border-amber-200 text-black font-bold ring-2 ring-amber-200'
-                        : 'bg-indigo-800 border-indigo-400/40 text-white hover:bg-indigo-700'
+                        ? 'svc-tile-selected font-bold ring-2 ring-[#7fb3ff]/60'
+                        : 'svc-tile'
                     }`}
                   >
                     {s.badge && (
@@ -391,7 +391,7 @@ _Hola, envío mis datos para una valoración personalizada de mi auto en José Z
               <div className="flex items-center gap-2">
                 <label
                   htmlFor={photoInputId}
-                  className="action-pill action-purple"
+                  className="action-pill svc-btn"
                 >
                   <Upload className="w-4 h-4 text-amber-500" />
                   <span>{lang === 'es' ? 'Adjuntar Fotos del Auto' : 'Attach Vehicle Photos'}</span>

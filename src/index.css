@@ -111,6 +111,35 @@ html {
   outline-offset: 3px;
 }
 .action-pill svg { width: 18px; height: 18px; flex-shrink: 0; }
+/* Estilo del panel de servicios (cilindro 3D): cristal oscuro
+   transparente con acento azul #2f7bff / #7fb3ff. Solo para los botones
+   que el dueño marcó: conserva tamaño y texto, cambia color/fondo/borde. */
+.svc-btn {
+  background: linear-gradient(165deg, rgba(38, 48, 63, 0.88), rgba(18, 23, 32, 0.82));
+  border: 1px solid rgba(127, 179, 255, 0.45);
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(47, 123, 255, 0.18), 0 6px 20px rgba(47, 123, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.svc-btn:hover { filter: brightness(1.12); border-color: rgba(127, 179, 255, 0.65); }
+.svc-btn svg { color: #a8c8ff; }
+/* Tarjetas de la cuadrícula del cotizador con el mismo estilo. */
+.svc-tile {
+  background: linear-gradient(165deg, rgba(38, 48, 63, 0.88), rgba(18, 23, 32, 0.82));
+  border: 1px solid rgba(127, 179, 255, 0.28);
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+.svc-tile:hover { background: linear-gradient(165deg, rgba(38, 48, 63, 0.95), rgba(18, 23, 32, 0.9)); border-color: rgba(127, 179, 255, 0.45); }
+.svc-tile svg { color: #a8c8ff; }
+.svc-tile-selected {
+  background: linear-gradient(165deg, rgba(47, 123, 255, 0.38), rgba(18, 23, 32, 0.88));
+  border: 1px solid rgba(127, 179, 255, 0.65);
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(47, 123, 255, 0.25), 0 6px 20px rgba(47, 123, 255, 0.25);
+}
+.svc-tile-selected svg { color: #fff; }
 .action-amber { background: #fbbf24; color: #111827; }
 .action-green { background: #10b981; color: #071a13; }
 .action-purple { background: #7e22ce; color: white; }

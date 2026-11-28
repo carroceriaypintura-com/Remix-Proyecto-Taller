@@ -68,7 +68,7 @@ export default function RealGallery({ lang }: { lang: Language }) {
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold">{lang === 'es' ? 'Álbum de trabajos' : 'Workshop album'}</h2>
           </div>
-          <button type="button" onClick={() => { setActive(null); setOpen(true); }} className="action-pill action-purple">
+          <button type="button" onClick={() => { setActive(null); setOpen(true); }} className="action-pill svc-btn">
             <Images aria-hidden="true" />{lang === 'es' ? `Abrir biblioteca (${allPhotos.length} fotos)` : `Open library (${allPhotos.length} photos)`}
           </button>
         </div>

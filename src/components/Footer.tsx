@@ -30,28 +30,28 @@ export default function Footer({ lang }: FooterProps) {
           <div className="flex flex-wrap items-center gap-2.5">
             <a
               href="#servicios"
-              className="action-pill action-amber"
+              className="action-pill svc-btn"
             >
               <Wrench aria-hidden="true" />
               {lang === 'es' ? 'Servicios' : 'Services'}
             </a>
             <a
               href="#galeria"
-              className="action-pill action-purple"
+              className="action-pill svc-btn"
             >
               <Images aria-hidden="true" />
               {lang === 'es' ? 'Galería' : 'Gallery'}
             </a>
             <a
               href="#cotizador"
-              className="action-pill action-blue"
+              className="action-pill svc-btn"
             >
               <Calculator aria-hidden="true" />
               {lang === 'es' ? 'Cotizador' : 'Estimator'}
             </a>
             <a
               href="#ubicacion"
-              className="action-pill action-rose"
+              className="action-pill svc-btn"
             >
               <MapPin aria-hidden="true" />
               {lang === 'es' ? 'Ubicación' : 'Location'}
@@ -60,7 +60,7 @@ export default function Footer({ lang }: FooterProps) {
               href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="action-pill action-green"
+              className="action-pill svc-btn"
             >
               <MessageCircle aria-hidden="true" />WhatsApp
             </a>
