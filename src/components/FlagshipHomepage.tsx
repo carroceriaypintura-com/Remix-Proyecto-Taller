@@ -31,8 +31,8 @@ export default function FlagshipHomepage() {
             <address className="not-italic text-sm text-neutral-300">{BUSINESS_INFO.address}<br />{BUSINESS_INFO.city}</address>
             <p className="text-xs text-neutral-400 flex items-center gap-2"><Clock className="w-4 h-4 shrink-0" aria-hidden="true" />{hoursWeekday}</p>
             <div className="flex flex-wrap gap-2">
-              <a href={BUSINESS_INFO.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="action-pill action-rose"><Navigation aria-hidden="true" />Cómo llegar</a>
-              <a href={`tel:${BUSINESS_INFO.phoneCall}`} className="action-pill action-blue"><Phone aria-hidden="true" />Llamar</a>
+              <a href={BUSINESS_INFO.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="action-pill svc-btn"><Navigation aria-hidden="true" />Cómo llegar</a>
+              <a href={`tel:${BUSINESS_INFO.phoneCall}`} className="action-pill svc-btn"><Phone aria-hidden="true" />Llamar</a>
             </div>
           </div>
           <iframe title="Mini mapa del taller en Los Encinos, Nogales" src="https://maps.google.com/maps?q=31.2988874,-110.9549794&z=16&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="w-full h-48 sm:h-56 rounded-2xl border border-white/15" />
@@ -40,10 +40,10 @@ export default function FlagshipHomepage() {
       </section>
 
       <nav aria-label="Secciones del taller" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
-        <a href="#servicios" className="action-pill action-amber"><Wrench aria-hidden="true" />Servicios</a>
-        <a href="#cotizador" className="action-pill action-blue"><Calculator aria-hidden="true" />Cotizar</a>
-        <a href="#galeria" className="action-pill action-purple"><Images aria-hidden="true" />Álbum</a>
-        <a href="#ubicacion" className="action-pill action-rose"><MapPin aria-hidden="true" />Ubicación</a>
+        <a href="#servicios" className="action-pill svc-btn"><Wrench aria-hidden="true" />Servicios</a>
+        <a href="#cotizador" className="action-pill svc-btn"><Calculator aria-hidden="true" />Cotizar</a>
+        <a href="#galeria" className="action-pill svc-btn"><Images aria-hidden="true" />Álbum</a>
+        <a href="#ubicacion" className="action-pill svc-btn"><MapPin aria-hidden="true" />Ubicación</a>
       </nav>
     </div>
   );
