@@ -13,6 +13,7 @@ import {
 import { Language } from '../types';
 import { BUSINESS_INFO } from '../data/content';
 import { useSiteContent } from '../lib/siteContent';
+import StoreLocator from './StoreLocator';
 
 interface LocationContactProps {
   lang: Language;
@@ -121,15 +122,9 @@ export default function LocationContact({ lang }: LocationContactProps) {
               </div>
             </div>
 
-            {/* Localizador de Google Maps (Locator Plus, /locator.html) */}
+            {/* Localizador de Google Maps (Locator Plus, clave por variable de entorno VITE_GOOGLE_MAPS_API_KEY) */}
             <div className="w-full h-[460px] sm:h-[500px] rounded-xl overflow-hidden bg-[#12141c] border border-white/5 relative">
-              <iframe
-                src="/locator.html"
-                title={lang === 'es' ? 'Localizador del taller en Google Maps' : 'Workshop locator on Google Maps'}
-                className="w-full h-full border-0"
-                loading="lazy"
-                allowFullScreen
-              />
+              <StoreLocator />
             </div>
 
             {/* Quick Interactive Route Calculator & Landmarks */}
