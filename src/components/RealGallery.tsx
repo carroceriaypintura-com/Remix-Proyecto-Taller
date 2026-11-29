@@ -26,7 +26,7 @@ export default function RealGallery({ lang }: { lang: Language }) {
     })),
     ...REAL_WORK_PHOTOS,
   ];
-  const featured = ['jeep-vino-frente', 'yukon-blanca-lona-genesis', 'tahoe-negra-lona-genesis', 'silverado-blanca-cofre-abierto'];
+  const featured = ['jeep-vino-frente'];
   const photos = featured.map((id) => REAL_WORK_PHOTOS.find((photo) => photo.id === id)!);
   const photo = active === null ? null : allPhotos[active];
   const close = () => { setOpen(false); setActive(null); };
