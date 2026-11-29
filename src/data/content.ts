@@ -13,7 +13,7 @@ export const BUSINESS_INFO = {
   hoursDetailing: 'Detallado Genesis: Lunes a Domingo 9:00 AM - 7:00 PM',
   googleMapsUrl: 'https://www.google.com/maps/place/Taller+de+Carrocer%C3%ADa+y+Pintura/@31.2988874,-110.9549794,19z/data=!3m1!4b1!4m6!3m5!1s0x86d153005b10bfed:0x3f274fab2f53c6a5!8m2!3d31.2988874!4d-110.9549794!16s%2Fg%2F11zf0m97xm',
   googleMapsCoordinatesUrl: 'https://www.google.com/maps/place/Taller+de+Carrocer%C3%ADa+y+Pintura/@31.2988874,-110.9549794,19z/data=!3m1!4b1!4m6!3m5!1s0x86d153005b10bfed:0x3f274fab2f53c6a5!8m2!3d31.2988874!4d-110.9549794!16s%2Fg%2F11zf0m97xm',
-  googleMapsEmbed: '/locator.html',
+  googleMapsEmbed: 'https://maps.google.com/maps?q=31.2988874,-110.9549794&z=16&output=embed',
   social: {
     facebook: 'https://www.facebook.com/carroceriaypintura.g',
     instagram: 'https://www.instagram.com/carroceriaypintura_',
