@@ -123,27 +123,30 @@
             "address1": "José Zazueta 16",
             "address2": "Nogales, Son., Mexico",
             "coords": { "lat": 31.2988874, "lng": -110.9549794 },
-            "placeId": "ChIJ7b8QWwBT0YYRpcZTL6tPJz8"
+            "placeId": "ChIJ7b8QWwBT0YRpcZTL6tPjZ8",
+            "actions": [
+              { "label": "Book appointment", "defaultUrl": "https://www.carroceriaypintura.com/" }
+            ]
           }
         ],
         "mapOptions": {
           "center": { "lat": 31.2988874, "lng": -110.9549794 },
           "fullscreenControl": true,
           "mapTypeControl": false,
-          "streetViewControl": true,
+          "streetViewControl": false,
           "zoom": 16,
           "zoomControl": true,
           "maxZoom": 18,
           "mapId": ""
         },
-        "mapsApiKey": "AIzaSyCFAGXW5oQcyTCR8HYW8PfBEUop_1nqpf0",
+        "mapsApiKey": "AIzaSyCm5Z4XQnpvuBVMvVLhG7N5xwmpk1tVKqQ",
         "capabilities": {
           "input": true,
           "autocomplete": true,
           "directions": false,
           "distanceMatrix": true,
           "details": false,
-          "actions": false
+          "actions": true
         }
       };
 
@@ -192,7 +195,7 @@
   <body>
     <div id="container">
       <script type="module" src="https://ajax.googleapis.com/ajax/libs/@googlemaps/extended-component-library/0.6.15/index.min.js"></script>
-      <gmpx-api-loader key="AIzaSyCFAGXW5oQcyTCR8HYW8PfBEUop_1nqpf0" solution-channel="GMP_QB_locatorplus_v11_cABD"></gmpx-api-loader>
+      <gmpx-api-loader key="AIzaSyCm5Z4XQnpvuBVMvVLhG7N5xwmpk1tVKqQ" solution-channel="GMP_QB_locatorplus_v11_cABD"></gmpx-api-loader>
       <gmpx-store-locator map-id="DEMO_MAP_ID"></gmpx-store-locator>
 
       <div id="fallback-map">
