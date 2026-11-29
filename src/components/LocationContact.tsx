@@ -1,13 +1,5 @@
 // Source: Google Maps Platform Code Assist
-import { useState, useEffect } from 'react';
-import {
-  APIProvider,
-  Map,
-  AdvancedMarker,
-  Pin,
-  InfoWindow,
-  useMap,
-} from '@vis.gl/react-google-maps';
+import { useState } from 'react';
 import {
   MapPin,
   Phone,
@@ -15,11 +7,8 @@ import {
   Clock,
   ExternalLink,
   Navigation,
-  AlertCircle,
-  Layers,
-  Compass,
-  ArrowRight,
   Route,
+  ArrowRight,
 } from 'lucide-react';
 import { Language } from '../types';
 import { BUSINESS_INFO } from '../data/content';
@@ -28,10 +17,6 @@ import { useSiteContent } from '../lib/siteContent';
 interface LocationContactProps {
   lang: Language;
 }
-
-const GOOGLE_MAPS_API_KEY =
-  (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined) ||
-  'AIzaSyC3a0dCY7h91FIUJwUtKQDqAJBzYzoXOeo';
 
 const WORKSHOP_LOCATION = {
   lat: 31.2988874,
@@ -74,37 +59,7 @@ const NOGALES_LANDMARKS = [
   },
 ];
 
-// Inner controller that accesses the Google Map instance via useMap hook
-function MapViewController({
-  mapTypeId,
-  recenterTrigger,
-}: {
-  mapTypeId: string;
-  recenterTrigger: number;
-}) {
-  const map = useMap();
-
-  useEffect(() => {
-    if (map) {
-      map.setMapTypeId(mapTypeId);
-    }
-  }, [map, mapTypeId]);
-
-  useEffect(() => {
-    if (map && recenterTrigger > 0) {
-      map.panTo(WORKSHOP_LOCATION);
-      map.setZoom(17);
-    }
-  }, [map, recenterTrigger]);
-
-  return null;
-}
-
 export default function LocationContact({ lang }: LocationContactProps) {
-  const [infoOpen, setInfoOpen] = useState(true);
-  const [mapError, setMapError] = useState(false);
-  const [mapTypeId, setMapTypeId] = useState<'roadmap' | 'hybrid'>('roadmap');
-  const [recenterCount, setRecenterCount] = useState(0);
   const [userOrigin, setUserOrigin] = useState('');
   // Horario editado desde el panel de administración; si no hay nada
   // guardado o la lectura falla, se usa el horario fijo.
@@ -164,125 +119,17 @@ export default function LocationContact({ lang }: LocationContactProps) {
                   </div>
                 </div>
               </div>
-
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  onClick={() => setRecenterCount((c) => c + 1)}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#202430] hover:bg-[#282d3d] text-neutral-200 text-xs font-semibold border border-white/10 transition-colors"
-                  title={lang === 'es' ? 'Centrar taller' : 'Recenter workshop'}
-                >
-                  <Compass className="w-3.5 h-3.5 text-amber-500" />
-                  <span className="hidden sm:inline">{lang === 'es' ? 'Centrar' : 'Center'}</span>
-                </button>
-
-                <div className="flex items-center bg-[#202430] rounded-lg p-0.5 border border-white/10">
-                  <button
-                    onClick={() => setMapTypeId('roadmap')}
-                    className={`px-2.5 py-1 rounded text-xs font-semibold transition-all ${
-                      mapTypeId === 'roadmap'
-                        ? 'bg-amber-500 text-neutral-950 font-bold shadow-sm'
-                        : 'text-neutral-400 hover:text-white'
-                    }`}
-                  >
-                    {lang === 'es' ? 'Mapa' : 'Map'}
-                  </button>
-                  <button
-                    onClick={() => setMapTypeId('hybrid')}
-                    className={`px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1 transition-all ${
-                      mapTypeId === 'hybrid'
-                        ? 'bg-amber-500 text-neutral-950 font-bold shadow-sm'
-                        : 'text-neutral-400 hover:text-white'
-                    }`}
-                  >
-                    <Layers className="w-3 h-3" />
-                    <span>{lang === 'es' ? 'Satélite' : 'Satellite'}</span>
-                  </button>
-                </div>
-              </div>
             </div>
 
-            {/* Map Canvas with Responsive Height */}
+            {/* Localizador de Google Maps (Locator Plus, /locator.html) */}
             <div className="w-full h-[460px] sm:h-[500px] rounded-xl overflow-hidden bg-[#12141c] border border-white/5 relative">
-              {!mapError ? (
-                <APIProvider
-                  apiKey={GOOGLE_MAPS_API_KEY}
-                  onError={() => setMapError(true)}
-                >
-                  <Map
-                    style={{ width: '100%', height: '100%' }}
-                    defaultCenter={WORKSHOP_LOCATION}
-                    defaultZoom={17}
-                    mapId="DEMO_MAP_ID"
-                    gestureHandling="greedy"
-                    disableDefaultUI={false}
-                    fullscreenControl={true}
-                    mapTypeControl={false}
-                    streetViewControl={true}
-                    internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
-                  >
-                    <MapViewController
-                      mapTypeId={mapTypeId}
-                      recenterTrigger={recenterCount}
-                    />
-
-                    <AdvancedMarker
-                      position={WORKSHOP_LOCATION}
-                      title="Taller de Carrocería y Pintura (Detallado Genesis)"
-                      onClick={() => setInfoOpen(true)}
-                    >
-                      <Pin
-                        background="#f59e0b"
-                        borderColor="#78350f"
-                        glyphColor="#18181b"
-                      />
-                    </AdvancedMarker>
-
-                    {infoOpen && (
-                      <InfoWindow
-                        position={WORKSHOP_LOCATION}
-                        onCloseClick={() => setInfoOpen(false)}
-                      >
-                        <div className="p-1.5 text-neutral-900 max-w-[280px]">
-                          <div className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold mb-1">
-                            <span>📍 Taller de Carrocería y Pintura</span>
-                          </div>
-                          <div className="font-bold text-sm text-neutral-950 leading-snug mb-0.5">
-                            Detallado Genesis & Hojalatería
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <a
-                              href={BUSINESS_INFO.googleMapsUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold rounded-lg text-xs transition-colors shadow-sm"
-                            >
-                              <ExternalLink className="w-3 h-3" />
-                              <span>{lang === 'es' ? 'Ver en Maps' : 'View on Maps'}</span>
-                            </a>
-                          </div>
-                        </div>
-                      </InfoWindow>
-                    )}
-                  </Map>
-                </APIProvider>
-              ) : (
-                /* Fallback if map fails or network is blocked */
-                <div className="absolute inset-0 z-20 bg-[#12141c] flex flex-col items-center justify-center p-6 text-center">
-                  <AlertCircle className="w-10 h-10 text-amber-500 mb-3" />
-                  <p className="text-white font-bold text-base mb-1">
-                    Taller de Carrocería y Pintura
-                  </p>
-                  <a
-                    href={BUSINESS_INFO.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold rounded-full text-xs shadow-md"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                    <span>{lang === 'es' ? 'Abrir Taller en Google Maps' : 'Open Shop in Google Maps'}</span>
-                  </a>
-                </div>
-              )}
+              <iframe
+                src="/locator.html"
+                title={lang === 'es' ? 'Localizador del taller en Google Maps' : 'Workshop locator on Google Maps'}
+                className="w-full h-full border-0"
+                loading="lazy"
+                allowFullScreen
+              />
             </div>
 
             {/* Quick Interactive Route Calculator & Landmarks */}
