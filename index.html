@@ -53,5 +53,18 @@
   <body class="bg-[#12141c] text-neutral-100 antialiased selection:bg-amber-500 selection:text-neutral-950">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      window.fbAsyncInit = function() {
+        FB.init({
+          appId            : '1133529849209619',
+          autoLogAppEvents : true,
+          xfbml            : true,
+          version          : 'v27.0'
+        });
+      };
+    </script>
+    <script async defer crossorigin="anonymous"
+      src="https://connect.facebook.net/en_US/sdk.js">
+    </script>
   </body>
 </html>
