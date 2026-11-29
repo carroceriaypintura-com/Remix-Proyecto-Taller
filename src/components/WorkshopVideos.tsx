@@ -23,9 +23,9 @@ export default function WorkshopVideos({ lang }: { lang: Language }) {
     })),
     ...WORKSHOP_VIDEOS,
   ];
-  // Solo 1 video de vista previa: el primero de WORKSHOP_VIDEOS (Yukon Denali
-  // blanca). El resto va dentro de la biblioteca de videos.
-  const preview = WORKSHOP_VIDEOS[0];
+  // 2 videos de vista previa: los 2 primeros de WORKSHOP_VIDEOS (Yukon Denali
+  // blanca y Toyota rojo). El resto va dentro de la biblioteca de videos.
+  const previews = WORKSHOP_VIDEOS.slice(0, 2);
 
   useEffect(() => {
     if (!open) return;
@@ -64,20 +64,22 @@ export default function WorkshopVideos({ lang }: { lang: Language }) {
           </button>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4">
-          <figure key={preview.id} className="overflow-hidden rounded-xl border border-white/15 bg-black text-left">
-            <video
-              src={preview.src}
-              muted
-              loop
-              playsInline
-              controls
-              preload="metadata"
-              className="aspect-[9/16] w-full object-cover"
-            />
-            <figcaption className="px-2 sm:px-3 py-2 text-[10px] sm:text-sm text-neutral-200">
-              {lang === 'es' ? preview.title : preview.titleEn}
-            </figcaption>
-          </figure>
+          {previews.map((preview) => (
+            <figure key={preview.id} className="overflow-hidden rounded-xl border border-white/15 bg-black text-left">
+              <video
+                src={preview.src}
+                muted
+                loop
+                playsInline
+                controls
+                preload="metadata"
+                className="aspect-[9/16] w-full object-cover"
+              />
+              <figcaption className="px-2 sm:px-3 py-2 text-[10px] sm:text-sm text-neutral-200">
+                {lang === 'es' ? preview.title : preview.titleEn}
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
       {open && createPortal(

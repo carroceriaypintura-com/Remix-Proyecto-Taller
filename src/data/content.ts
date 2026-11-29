@@ -794,8 +794,9 @@ export const REAL_WORK_PHOTOS = [
 ];
 
 // Workshop videos (second batch sent by the owner, no audio), hosted in R2.
-// Los 3 primeros son los videos nuevos del dueño (sin audio): la Yukon Denali
-// es la vista previa y los otros 2 van dentro de la biblioteca de videos.
+// Los 4 primeros son los videos nuevos del dueño (sin audio): la Yukon Denali
+// y el Toyota rojo son la vista previa y los otros 2 van dentro de la
+// biblioteca de videos.
 export const WORKSHOP_VIDEOS = [
   {
     id: 'video-yukon-denali-blanca',
@@ -804,6 +805,14 @@ export const WORKSHOP_VIDEOS = [
     titleEn: 'White Yukon Denali — crashed and repaired',
     desc: 'Yukon Denali blanca con el frente chocado y ya reparada, de noche y de día. Sin audio.',
     descEn: 'White Yukon Denali with a crashed front, now repaired, at night and in daylight. No audio.',
+  },
+  {
+    id: 'video-toyota-rojo-taller',
+    src: '/assets/videos/video-toyota-rojo-taller.mp4',
+    title: 'Toyota rojo en el taller',
+    titleEn: 'Red Toyota at the workshop',
+    desc: 'Toyota rojo en el taller, con RAM 2500 negra al fondo. Sin audio.',
+    descEn: 'Red Toyota at the workshop, with a black RAM 2500 in the background. No audio.',
   },
   {
     id: 'video-mustang-challenger-taller',
