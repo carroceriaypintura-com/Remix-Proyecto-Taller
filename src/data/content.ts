@@ -252,15 +252,6 @@ export const REAL_WORK_PHOTOS = [
     category: 'Taller',
   },
   {
-    id: 'camaro-gris',
-    src: '/assets/workshop/camaro-gris.jpg',
-    title: 'Camaro gris',
-    titleEn: 'Gray Camaro',
-    desc: 'Camaro gris en el taller.',
-    descEn: 'Gray Camaro at the workshop.',
-    category: 'Vehículos',
-  },
-  {
     id: 'fachada',
     src: '/assets/workshop/fachada.jpg',
     title: 'Fachada del taller Génesis',
@@ -475,15 +466,6 @@ export const REAL_WORK_PHOTOS = [
     desc: 'Jeep Mojave con la parrilla enmascarada en verde para pintar.',
     descEn: 'Jeep Mojave with the grille masked in green for painting.',
     category: 'Carrocería',
-  },
-  {
-    id: 'traverse-gris',
-    src: 'https://lh3.googleusercontent.com/pw/AP1GczMVpCad4aHiFxMQV2JQcTpesmkNIdgOBI1_hjQ1X8ifKoD_QGtIe-U5B6zFv2W0aIwGs1HzalpgZJv5AooJsWonOFM2a411LtjPnO8YzyBrwU6JQ_8=w1080',
-    title: 'Traverse gris',
-    titleEn: 'Gray Traverse',
-    desc: 'Chevrolet Traverse gris frente al taller.',
-    descEn: 'Gray Chevrolet Traverse in front of the workshop.',
-    category: 'Vehículos',
   },
   {
     id: 'lavado-auto',
@@ -780,15 +762,6 @@ export const REAL_WORK_PHOTOS = [
     titleEn: 'Workshop outside, GMC with Génesis banners',
     desc: 'GMC frente al taller con las lonas de Génesis.',
     descEn: 'GMC in front of the workshop with the Génesis banners.',
-    category: 'Taller',
-  },
-  {
-    id: 'lote2-taller-fachada-genesis',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/13_taller_fachada_genesis.jpg',
-    title: 'Fachada del taller con lonas Génesis',
-    titleEn: 'Workshop facade with Génesis banners',
-    desc: 'Fachada del taller con sus lonas de Génesis.',
-    descEn: 'Workshop facade with its Génesis banners.',
     category: 'Taller',
   },
 ];
