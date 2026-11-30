@@ -26,7 +26,7 @@ export default function RealGallery({ lang }: { lang: Language }) {
     })),
     ...REAL_WORK_PHOTOS,
   ];
-  const featured = ['jeep-vino-frente', 'camaro-gris-choque-reparado'];
+  const featured = ['jeep-vino-frente', 'camaro-gris-choque-reparado', 'tacoma-beige-antes-despues', 'bmw-x5-azul-antes-despues'];
   const photos = featured.map((id) => REAL_WORK_PHOTOS.find((photo) => photo.id === id)!);
   const photo = active === null ? null : allPhotos[active];
   const close = () => { setOpen(false); setActive(null); };
