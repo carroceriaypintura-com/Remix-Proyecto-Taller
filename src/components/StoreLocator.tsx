@@ -77,7 +77,10 @@ export default function StoreLocator() {
   const [status, setStatus] = useState<'loading' | 'ready' | 'unavailable'>(
     'loading',
   );
-  const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
+  // Sin llave: usar siempre el mapa embed sin API, que ya funciona.
+  // La llave anterior en Vercel estaba rota/restringida y mostraba
+  // "Esta página no cargó bien Google Maps" en vez del mapa.
+  const apiKey: string | undefined = undefined;
 
   useEffect(() => {
     if (!apiKey) {
