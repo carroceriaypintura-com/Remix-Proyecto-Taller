@@ -23,9 +23,10 @@ export default function WorkshopVideos({ lang }: { lang: Language }) {
     })),
     ...WORKSHOP_VIDEOS,
   ];
-  // 2 videos de vista previa: los 2 primeros de WORKSHOP_VIDEOS (Yukon Denali
-  // blanca y Toyota rojo). El resto va dentro de la biblioteca de videos.
-  const previews = WORKSHOP_VIDEOS.slice(0, 2);
+  // 4 videos principales: los 4 primeros de WORKSHOP_VIDEOS (Yukon Denali
+  // blanca, Toyota rojo, Mustang/Challenger y detallado de auto negro).
+  // El resto va dentro de la biblioteca de videos.
+  const previews = WORKSHOP_VIDEOS.slice(0, 4);
 
   useEffect(() => {
     if (!open) return;
