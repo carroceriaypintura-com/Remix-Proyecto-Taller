@@ -17,7 +17,7 @@ export const BUSINESS_INFO = {
   social: {
     facebook: 'https://www.facebook.com/carroceriaypintura.g',
     instagram: 'https://www.instagram.com/carroceriaypintura_',
-    tiktok: 'https://www.tiktok.com/@taller_decarroceria',
+    tiktok: 'https://www.tiktok.com/@carroceriaypintura_',
     threads: 'https://www.threads.com/@carroceria_pintura_genesis',
     twitter: 'https://x.com/Carroceria_Nog',
     whatsapp: 'https://wa.me/526311322616',
