@@ -436,8 +436,8 @@ export default function AdminTools({ user, notify }: AdminToolsProps) {
             <Video className="w-4 h-4 text-amber-400" /> Videos del taller
           </h4>
           <p className="text-xs text-neutral-400">
-            Primero sube el video desde tu celular a R2 y luego pega aquí el enlace. Los videos que
-            agregues aparecen primero en la sección de videos del sitio.
+            Pega aquí el enlace directo de un video MP4. Los videos que agregues aparecen primero
+            en la sección de videos del sitio.
           </p>
         </div>
 
@@ -454,7 +454,7 @@ export default function AdminTools({ user, notify }: AdminToolsProps) {
               type="url"
               value={newVideoUrl}
               onChange={(e) => setNewVideoUrl(e.target.value)}
-              placeholder="Enlace del video en R2 (https://pub-....r2.dev/....mp4)"
+              placeholder="Enlace directo del video (https://.../video.mp4)"
               className="flex-1 px-3 py-2.5 rounded-xl bg-[#181d2a] border border-white/10 text-white text-xs focus:outline-none focus:border-amber-500 placeholder:text-neutral-500"
             />
             <button

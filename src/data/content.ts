@@ -658,7 +658,7 @@ export const REAL_WORK_PHOTOS = [
   },
   {
     id: 'lote2-jeep-mojave-cofre-abierto',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/01_jeep_mojave_cofre_abierto.jpg',
+    src: '/assets/media-local/photos/01-jeep-mojave-cofre-abierto.jpg',
     title: 'Jeep Mojave, cofre abierto',
     titleEn: 'Jeep Mojave, hood open',
     desc: 'Jeep Mojave con el cofre abierto en el taller.',
@@ -667,7 +667,7 @@ export const REAL_WORK_PHOTOS = [
   },
   {
     id: 'lote2-buick-encore-azul-despues',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/02_buick_encore_azul_despues.jpg',
+    src: '/assets/media-local/photos/02-buick-encore-azul-despues.jpg',
     title: 'Buick Encore azul, después',
     titleEn: 'Blue Buick Encore, after',
     desc: 'Buick Encore azul ya terminada.',
@@ -676,7 +676,7 @@ export const REAL_WORK_PHOTOS = [
   },
   {
     id: 'lote2-buick-encore-azul-antes',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/03_buick_encore_azul_antes_chocado.jpg',
+    src: '/assets/media-local/photos/03-buick-encore-azul-antes-chocado.jpg',
     title: 'Buick Encore azul, antes',
     titleEn: 'Blue Buick Encore, before',
     desc: 'Buick Encore azul chocada, antes de la reparación.',
@@ -685,7 +685,7 @@ export const REAL_WORK_PHOTOS = [
   },
   {
     id: 'lote2-honda-accord-gris-antes',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/04_honda_accord_gris_antes_sucio.jpg',
+    src: '/assets/media-local/photos/04-honda-accord-gris-antes-sucio.jpg',
     title: 'Honda Accord gris, antes',
     titleEn: 'Gray Honda Accord, before',
     desc: 'Honda Accord gris sucio, antes del detallado.',
@@ -694,7 +694,7 @@ export const REAL_WORK_PHOTOS = [
   },
   {
     id: 'lote2-honda-accord-gris-despues',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/05_honda_accord_gris_despues_limpio.jpg',
+    src: '/assets/media-local/photos/05-honda-accord-gris-despues-limpio.jpg',
     title: 'Honda Accord gris, después',
     titleEn: 'Gray Honda Accord, after',
     desc: 'Honda Accord gris limpio, después del detallado.',
@@ -703,7 +703,7 @@ export const REAL_WORK_PHOTOS = [
   },
   {
     id: 'lote2-ford-fusion-negro-antes',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/06_ford_fusion_negro_antes_cofre.jpg',
+    src: '/assets/media-local/photos/06-ford-fusion-negro-antes-cofre.jpg',
     title: 'Ford Fusion negro, antes',
     titleEn: 'Black Ford Fusion, before',
     desc: 'Ford Fusion negro con el cofre abierto, antes de la reparación.',
@@ -712,7 +712,7 @@ export const REAL_WORK_PHOTOS = [
   },
   {
     id: 'lote2-ford-fusion-azul-despues',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/07_ford_fusion_azul_despues.jpg',
+    src: '/assets/media-local/photos/07-ford-fusion-azul-despues.jpg',
     title: 'Ford Fusion azul, después',
     titleEn: 'Blue Ford Fusion, after',
     desc: 'Ford Fusion azul ya terminado.',
@@ -721,7 +721,7 @@ export const REAL_WORK_PHOTOS = [
   },
   {
     id: 'lote2-honda-accord-rojo-tres-cuartos',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/08_honda_accord_rojo_tres_cuartos.jpg',
+    src: '/assets/media-local/photos/08-honda-accord-rojo-tres-cuartos.jpg',
     title: 'Honda Accord rojo, tres cuartos',
     titleEn: 'Red Honda Accord, three-quarter view',
     desc: 'Honda Accord rojo en tres cuartos, ya terminado.',
@@ -730,7 +730,7 @@ export const REAL_WORK_PHOTOS = [
   },
   {
     id: 'lote2-chevrolet-malibu-negro-frente',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/09_chevrolet_malibu_negro_frente.jpg',
+    src: '/assets/media-local/photos/09-chevrolet-malibu-negro-frente.jpg',
     title: 'Chevrolet Malibu negro, frente',
     titleEn: 'Black Chevrolet Malibu, front',
     desc: 'Chevrolet Malibu negro de frente.',
@@ -739,7 +739,7 @@ export const REAL_WORK_PHOTOS = [
   },
   {
     id: 'lote2-chevrolet-malibu-negro-taller',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/10_chevrolet_malibu_negro_taller.jpg',
+    src: '/assets/media-local/photos/10-chevrolet-malibu-negro-taller.jpg',
     title: 'Chevrolet Malibu negro en el taller',
     titleEn: 'Black Chevrolet Malibu at the workshop',
     desc: 'Chevrolet Malibu negro dentro del taller.',
@@ -748,7 +748,7 @@ export const REAL_WORK_PHOTOS = [
   },
   {
     id: 'lote2-taller-exterior-pulido',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/11_taller_exterior_pulido.jpg',
+    src: '/assets/media-local/photos/11-taller-exterior-pulido.jpg',
     title: 'Puliendo afuera del taller',
     titleEn: 'Polishing outside the workshop',
     desc: 'Puliendo un auto afuera del taller.',
@@ -757,7 +757,7 @@ export const REAL_WORK_PHOTOS = [
   },
   {
     id: 'lote2-taller-exterior-gmc-genesis',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/12_taller_exterior_gmc_genesis.jpg',
+    src: '/assets/media-local/photos/12-taller-exterior-gmc-genesis.jpg',
     title: 'Taller por fuera, GMC con lonas Génesis',
     titleEn: 'Workshop outside, GMC with Génesis banners',
     desc: 'GMC frente al taller con las lonas de Génesis.',
@@ -766,7 +766,7 @@ export const REAL_WORK_PHOTOS = [
   },
 ];
 
-// Workshop videos (second batch sent by the owner, no audio), hosted in R2.
+// Workshop videos (second batch sent by the owner, no audio), hosted with the site.
 // Los 4 primeros son los videos nuevos del dueño (sin audio): la Yukon Denali
 // y el Toyota rojo son la vista previa y los otros 2 van dentro de la
 // biblioteca de videos.
@@ -805,7 +805,7 @@ export const WORKSHOP_VIDEOS = [
   },
   {
     id: 'video-jeep-exterior-cofre',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/jeep_exterior_cofre_recortado.mp4',
+    src: '/assets/media-local/videos/jeep-exterior-cofre-recortado.mp4',
     title: 'Jeep Mojave afuera, cofre abierto',
     titleEn: 'Jeep Mojave outside, hood open',
     desc: 'Jeep Mojave afuera del taller con el cofre abierto.',
@@ -813,7 +813,7 @@ export const WORKSHOP_VIDEOS = [
   },
   {
     id: 'video-jeep-en-rampa',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/jeep_en_rampa_recortado.mp4',
+    src: '/assets/media-local/videos/jeep-en-rampa-recortado.mp4',
     title: 'Jeep Mojave en la rampa',
     titleEn: 'Jeep Mojave on the lift',
     desc: 'Jeep Mojave levantado en la rampa del taller.',
@@ -821,7 +821,7 @@ export const WORKSHOP_VIDEOS = [
   },
   {
     id: 'video-jeep-en-rampa-2',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/jeep_en_rampa_2_recortado.mp4',
+    src: '/assets/media-local/videos/jeep-en-rampa-2-recortado.mp4',
     title: 'Jeep Mojave en la rampa, otra toma',
     titleEn: 'Jeep Mojave on the lift, another take',
     desc: 'Jeep Mojave en la rampa, otra toma.',
@@ -829,7 +829,7 @@ export const WORKSHOP_VIDEOS = [
   },
   {
     id: 'video-jeep-cofre-abierto',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/jeep_cofre_abierto_recortado.mp4',
+    src: '/assets/media-local/videos/jeep-cofre-abierto-recortado.mp4',
     title: 'Jeep Mojave, cofre abierto',
     titleEn: 'Jeep Mojave, hood open',
     desc: 'Jeep Mojave con el cofre abierto, toma fija.',
@@ -837,7 +837,7 @@ export const WORKSHOP_VIDEOS = [
   },
   {
     id: 'video-promo-nogales-jeep-remolque',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/promo_nogales_jeep_remolque_recortado.mp4',
+    src: '/assets/media-local/videos/promo-nogales-jeep-remolque-recortado.mp4',
     title: 'Promo Nogales: Jeep en remolque',
     titleEn: 'Nogales promo: Jeep on a trailer',
     desc: '¿Eres de Nogales? Aquí hacemos Carrocería, Pintura y Pulido.',
@@ -845,7 +845,7 @@ export const WORKSHOP_VIDEOS = [
   },
   {
     id: 'video-accord-rojo-frente',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/accord_rojo_frente_recortado.mp4',
+    src: '/assets/media-local/videos/accord-rojo-frente-recortado.mp4',
     title: 'Honda Accord rojo, frente',
     titleEn: 'Red Honda Accord, front',
     desc: 'Honda Accord rojo de frente.',
@@ -853,7 +853,7 @@ export const WORKSHOP_VIDEOS = [
   },
   {
     id: 'video-accord-rojo-interior-exterior',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/accord_rojo_interior_exterior_recortado.mp4',
+    src: '/assets/media-local/videos/accord-rojo-interior-exterior-recortado.mp4',
     title: 'Honda Accord rojo, interior y exterior',
     titleEn: 'Red Honda Accord, interior and exterior',
     desc: 'Honda Accord rojo por dentro y por fuera.',
@@ -861,7 +861,7 @@ export const WORKSHOP_VIDEOS = [
   },
   {
     id: 'video-malibu-puerta-brillo',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/malibu_puerta_brillo_recortado.mp4',
+    src: '/assets/media-local/videos/malibu-puerta-brillo-recortado.mp4',
     title: 'Malibu, puerta y brillo de la pintura',
     titleEn: 'Malibu, door and paint shine',
     desc: 'Malibu negro, puerta y brillo de la pintura.',
@@ -869,7 +869,7 @@ export const WORKSHOP_VIDEOS = [
   },
   {
     id: 'video-bronco-rojo-taller',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/bronco_rojo_taller_recortado.mp4',
+    src: '/assets/media-local/videos/bronco-rojo-taller-recortado.mp4',
     title: 'Ford Bronco rojo en el taller',
     titleEn: 'Red Ford Bronco at the workshop',
     desc: 'Ford Bronco rojo en el taller.',
@@ -877,7 +877,7 @@ export const WORKSHOP_VIDEOS = [
   },
   {
     id: 'video-bronco-rojo-corto',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/bronco_rojo_corto_recortado.mp4',
+    src: '/assets/media-local/videos/bronco-rojo-corto-recortado.mp4',
     title: 'Ford Bronco rojo, versión corta',
     titleEn: 'Red Ford Bronco, short version',
     desc: 'Ford Bronco rojo, versión corta.',
@@ -885,7 +885,7 @@ export const WORKSHOP_VIDEOS = [
   },
   {
     id: 'video-malibu-negro-frente',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/malibu_negro_frente_recortado.mp4',
+    src: '/assets/media-local/videos/malibu-negro-frente-recortado.mp4',
     title: 'Malibu negro, frente',
     titleEn: 'Black Malibu, front',
     desc: 'Malibu negro de frente.',
@@ -893,7 +893,7 @@ export const WORKSHOP_VIDEOS = [
   },
   {
     id: 'video-yukon-denali-blanca-noche',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/Video%201%20Yukon%20Denali%20blanca%20de%20noche.mp4',
+    src: '/assets/media-local/videos/video-1-yukon-denali-blanca-de-noche.mp4',
     title: 'GMC Yukon Denali blanca, de noche',
     titleEn: 'White GMC Yukon Denali, at night',
     desc: 'GMC Yukon Denali blanca de noche, con las luces prendidas y la pintura brillosa.',
@@ -901,7 +901,7 @@ export const WORKSHOP_VIDEOS = [
   },
   {
     id: 'video-jeep-wrangler-azul',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/Video%202%20Jeep%20Wrangler%20azul.mp4',
+    src: '/assets/media-local/videos/video-2-jeep-wrangler-azul.mp4',
     title: 'Jeep Wrangler azul oscuro',
     titleEn: 'Dark blue Jeep Wrangler',
     desc: 'Jeep Wrangler azul oscuro, pintura con brillo espejo.',
@@ -909,7 +909,7 @@ export const WORKSHOP_VIDEOS = [
   },
   {
     id: 'video-acadia-plata',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/Video%203%20GMC%20Acadia%20plata.mp4',
+    src: '/assets/media-local/videos/video-3-gmc-acadia-plata.mp4',
     title: 'GMC Acadia plata',
     titleEn: 'Silver GMC Acadia',
     desc: 'GMC Acadia plata, brillo de la pintura, parrilla y faros.',
@@ -917,7 +917,7 @@ export const WORKSHOP_VIDEOS = [
   },
   {
     id: 'video-canyon-blanca',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/Video%204%20GMC%20Canyon%20blanca.mp4',
+    src: '/assets/media-local/videos/video-4-gmc-canyon-blanca.mp4',
     title: 'GMC Canyon blanca',
     titleEn: 'White GMC Canyon',
     desc: 'GMC Canyon blanca, trabajo recién hecho.',
@@ -925,7 +925,7 @@ export const WORKSHOP_VIDEOS = [
   },
   {
     id: 'video-silverado-negra-detallado',
-    src: 'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/Video%205%20Chevrolet%20Silverado%20negra.mp4',
+    src: '/assets/media-local/videos/video-5-chevrolet-silverado-negra.mp4',
     title: 'Chevrolet Silverado negra, detallado',
     titleEn: 'Black Chevrolet Silverado, detailing',
     desc: 'Chevrolet Silverado negra Z71 en detallado.',
@@ -934,13 +934,13 @@ export const WORKSHOP_VIDEOS = [
 ];
 
 export const BACKGROUND_VIDEO =
-  'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/Video%20de%20fondo%20taller%2035s.mp4';
+  '/assets/media-local/videos/video-de-fondo-taller-35s.mp4';
 
 // Foto fija que se muestra como póster mientras carga el video de fondo
 // (en computadora y en celular). Es la fachada del taller, ya alojada
-// en R2 junto con el resto de las fotos.
+// dentro del sitio junto con el resto de las fotos.
 export const BACKGROUND_POSTER =
-  'https://pub-bea6ec2abbbd40e1a5b198e1169fe9bc.r2.dev/13_taller_fachada_genesis.jpg';
+  '/assets/media-local/photos/13-taller-fachada-genesis.jpg';
 
 export const SERVICES_LIST = [
   {
