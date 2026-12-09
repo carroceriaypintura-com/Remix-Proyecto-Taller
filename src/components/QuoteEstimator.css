@@ -1,0 +1,92 @@
+/* Scoped graphite / electric-blue estimator; leaves the rest of the site intact. */
+.quote-estimator { background: linear-gradient(145deg, #25292f, #181b20); color: #f4f6fa; padding: 72px 24px; scroll-margin-top: 90px; }
+.quote-layout { max-width: 1000px; margin: auto; display: grid; grid-template-columns: 1fr 460px; gap: 70px; align-items: center; }
+.quote-eyebrow { display: block; color: #9dc9ed; font-size: 11px; letter-spacing: .16em; font-weight: 700; margin-bottom: 24px; }
+.quote-intro h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.12; letter-spacing: -.045em; font-weight: 700; margin-bottom: 24px; }
+.quote-intro > p { color: #b4bdca; font-size: 16px; line-height: 1.8; }
+.quote-intro-note { display: flex; align-items: center; gap: 12px; margin-top: 35px; color: #a3c8e6; font-size: 13px; }
+.quote-intro-note svg { width: 22px; flex: 0 0 auto; }
+.quote-device { min-width: 0; border: 1px solid #3b4048; border-radius: 40px; background: linear-gradient(155deg, #30343b, #24282e); padding: 28px; box-shadow: 18px 22px 44px #0006, -7px -7px 25px #646d7814, inset 0 1px 0 #ffffff0d; }
+.quote-topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.quote-topbar > div { text-align: center; }
+.quote-topbar > div > span { font-size: 9px; color: #acb5c3; letter-spacing: .08em; display: block; }
+.quote-topbar strong { font-size: 16px; display: block; margin-top: 3px; }
+.quote-round { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #292d33; box-shadow: 5px 5px 12px #171a20, -3px -3px 9px #454b5559; cursor: pointer; }
+.quote-round svg { width: 18px; }
+.quote-round:disabled { opacity: .3; cursor: default; }
+.quote-count { border-radius: 20px; background: #242a32; color: #92ccfa; padding: 7px 14px; font-size: 12px; }
+.quote-progress { display: flex; gap: 10px; margin: 25px 0 30px; padding: 0; list-style: none; }
+.quote-progress li { height: 3px; background: #49505b; border-radius: 3px; flex: 1; }
+.quote-progress .is-active { background: #4aaafa; }
+.quote-step-title { font-size: 29px; font-weight: 700; line-height: 1.2; letter-spacing: -.035em; max-width: 320px; margin: 0 0 12px; scroll-margin-top: 110px; }
+.quote-step-title:focus { outline: none; }
+.quote-step-description { color: #b5bfcd; font-size: 13px; line-height: 1.6; margin-bottom: 25px; }
+.quote-device form { margin: 0; }
+.quote-services { border: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.quote-service { position: relative; min-height: 110px; border: 1px solid #373d46; border-radius: 18px; background: linear-gradient(140deg, #30343b, #292d33); box-shadow: 5px 5px 12px #181b2180, -3px -3px 9px #535a6426; padding: 16px; text-align: left; cursor: pointer; transition: border-color .15s, background .15s; }
+.quote-service > svg { width: 20px; height: 20px; color: #b0bdcc; margin-bottom: 12px; }
+.quote-service > span { font-size: 12px; font-weight: 600; line-height: 1.5; display: block; overflow-wrap: anywhere; }
+.quote-service.is-selected { border-color: #4daaf1; background: linear-gradient(130deg, #2c455b, #273747); }
+.quote-service.is-selected > svg { color: #7dcbff; }
+.quote-service > .quote-service-check { position: absolute; width: 15px; height: 15px; top: 16px; right: 14px; }
+.quote-service:hover { border-color: #6d9bc1; }
+.quote-fields { display: grid; gap: 22px; }
+.quote-fields label:not(.quote-upload) { font-size: 12px; font-weight: 600; display: block; margin-bottom: 9px; color: #d0d7e1; }
+.quote-fields input:not([type=file]) { display: block; width: 100%; min-width: 0; border: 1px solid #363c45; border-radius: 14px; background: #23272d; box-shadow: inset 3px 3px 7px #15181d99, inset -2px -2px 6px #454b5526; padding: 16px; font-size: 16px; color: #f4f6fa; }
+.quote-fields input::placeholder { color: #a0acbd; font-size: 13px; opacity: 1; }
+.quote-fields input[aria-invalid=true] { border-color: #fb8da3; }
+.quote-vehicle-input { position: relative; }
+.quote-vehicle-input > svg { position: absolute; width: 18px; left: 15px; top: 17px; color: #80bdee; pointer-events: none; }
+.quote-vehicle-input input { padding-left: 44px !important; }
+.quote-photo-heading { display: flex; justify-content: space-between; align-items: baseline; }
+.quote-photo-heading > span { color: #a4b0c1; font-size: 11px; }
+.quote-upload { display: flex; align-items: center; gap: 16px; padding: 22px 18px; border: 1px solid #3b424b; border-radius: 18px; background: #24282e; box-shadow: inset 3px 3px 8px #16191e80; cursor: pointer; }
+.quote-upload > svg { color: #78c3fc; width: 24px; flex: 0 0 auto; }
+.quote-upload strong { display: block; font-size: 14px; }
+.quote-upload small { display: block; font-size: 11px; color: #b1bdcc; margin-top: 5px; }
+.quote-upload > span:last-child { margin-left: auto; font-size: 25px; color: #8dccfc; }
+.quote-file-input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.quote-fields > div:has(> .quote-file-input:focus-visible) .quote-upload { outline: 3px solid #98d7ff; outline-offset: 4px; }
+.quote-required-note, .quote-error { font-size: 11px; line-height: 1.5; }
+.quote-required-note { color: #acb8c8; }
+.quote-error { color: #ffb5c3; margin-top: 8px; }
+.quote-step-footer { margin-top: 28px; }
+.quote-step-footer > p { font-size: 10px; text-transform: uppercase; color: #a7d6fa; letter-spacing: .1em; font-weight: 600; margin-bottom: 16px; }
+.quote-primary { width: 100%; min-height: 56px; padding: 15px 22px; border-radius: 30px; border: 1px solid #65bafd; background: linear-gradient(140deg, #3ba5f2, #1978c9); color: #fff; box-shadow: 0 7px 22px #087bd336, inset 0 1px 1px #ffffff40; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
+.quote-primary svg { width: 20px; flex: 0 0 auto; }
+.quote-primary:hover:not(:disabled) { background: #268fdf; }
+.quote-primary:disabled { opacity: .6; cursor: default; }
+.quote-device button:focus-visible, .quote-device input:focus-visible, .quote-device a:focus-visible { outline: 3px solid #98d7ff; outline-offset: 4px; }
+.quote-dial { width: 272px; height: 272px; max-width: 100%; aspect-ratio: 1; border-radius: 50%; margin: 30px auto 14px; padding: 15px; background: conic-gradient(from 140deg, #2b8cd4 0deg, #59b9fc 255deg, #171d24 256deg, #171d24 280deg, #282e36 281deg); box-shadow: 8px 8px 22px #11151ba6, -5px -5px 15px #555e6a40; }
+.quote-dial > div { border-radius: 50%; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(140deg, #292e35, #20252c); box-shadow: inset 3px 3px 8px #1116; }
+.quote-dial span { color: #c0cbd9; font-size: 10px; letter-spacing: .08em; }
+.quote-dial strong { font-size: 39px; line-height: 1.3; letter-spacing: -.04em; margin-top: 10px; }
+.quote-dial b { color: #a8d7ff; font-size: 17px; }
+.quote-dial small { color: #b5c0d0; font-size: 10px; margin-top: 12px; }
+.quote-usd { font-size: 11px; color: #b8c5d6; text-align: center; margin-bottom: 22px; }
+.quote-assurances { padding: 16px; border-radius: 18px; background: #292e35; box-shadow: 4px 4px 10px #14181e66, -2px -2px 7px #4e576033; }
+.quote-assurances p { display: flex; gap: 11px; align-items: center; font-size: 12px; padding: 7px 0; }
+.quote-assurances svg { width: 18px; height: 18px; color: #7ac5ff; flex: 0 0 auto; }
+.quote-disclaimer { text-align: center; font-size: 10px; line-height: 1.6; color: #bdc7d6; margin: 18px 0; }
+.quote-review-details { display: flex; gap: 10px; align-items: center; color: #d3deeb; font-size: 12px; border-top: 1px solid #414852; padding-top: 16px; }
+.quote-review-details > svg { width: 18px; flex: 0 0 auto; color: #89c8f8; }
+.quote-review-details > span { min-width: 0; overflow-wrap: anywhere; }
+.quote-review-details small { display: block; color: #acb9ca; font-size: 10px; margin-top: 4px; }
+.quote-review-details button { margin-left: auto; min-width: 44px; min-height: 44px; color: #9ed6ff; text-decoration: underline; cursor: pointer; }
+@media (max-width: 800px) {
+  .quote-estimator { padding: 42px 16px; }
+  .quote-layout { display: block; max-width: 460px; }
+  .quote-intro { margin: 0 8px 30px; }
+  .quote-intro h2 { font-size: 32px; margin-bottom: 15px; }
+  .quote-intro > p { font-size: 13px; }
+  .quote-eyebrow { font-size: 9px; margin-bottom: 15px; }
+  .quote-intro-note { display: none; }
+}
+@media (max-width: 380px) {
+  .quote-estimator { padding-inline: 12px; }
+  .quote-device { padding: 20px; border-radius: 30px; }
+  .quote-services { gap: 10px; }
+  .quote-service { padding: 13px; }
+  .quote-step-title { font-size: 26px; }
+  .quote-dial { width: 242px; height: 242px; }
+}
