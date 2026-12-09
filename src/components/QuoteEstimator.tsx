@@ -1,5 +1,7 @@
-import { useState, useId, useEffect } from 'react';
-import { Wrench, Upload, Trash2, MessageCircle, Sparkles, Check, AlertTriangle, RotateCcw } from 'lucide-react';
+import { useState, useId, useEffect, useRef } from 'react';
+import { Wrench, Upload, Trash2, MessageCircle, Check, AlertTriangle, RotateCcw, ArrowLeft, ArrowRight, Car, ShieldCheck } from 'lucide-react';
+import './QuoteEstimator.css';
+import { validateQuoteContact } from '../lib/quoteValidation';
 import { Language } from '../types';
 import { BUSINESS_INFO } from '../data/content';
 import { trackLead } from '../lib/analytics';
@@ -72,6 +74,13 @@ async function downscalePhoto(file: File): Promise<string> {
 
 export default function QuoteEstimator({ lang }: QuoteEstimatorProps) {
   const photoInputId = useId();
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const stepHeading = useRef<HTMLHeadingElement>(null);
+  const es = lang === 'es';
+  const goToStep = (next: 1 | 2 | 3) => {
+    setStep(next);
+    requestAnimationFrame(() => stepHeading.current?.focus());
+  };
   const [selectedService, setSelectedService] = useState<string>('facia');
   const [vehicleModel, setVehicleModel] = useState('');
   const [clientName, setClientName] = useState('');
@@ -134,17 +143,8 @@ export default function QuoteEstimator({ lang }: QuoteEstimatorProps) {
     setSaveWarning(null);
     setPopupBlocked(false);
 
-    const nextErrors: { vehicle?: string; phone?: string } = {};
+    const nextErrors = validateQuoteContact(vehicleModel, clientPhone, lang);
     const vehicle = vehicleModel.trim();
-    if (!vehicle) {
-      nextErrors.vehicle = lang === 'es' ? 'Escribe tu vehículo (marca, modelo y año).' : 'Enter your vehicle (make, model and year).';
-    } else if (vehicle.length > 50) {
-      nextErrors.vehicle = lang === 'es' ? 'El vehículo debe tener 50 caracteres o menos.' : 'Vehicle must be 50 characters or fewer.';
-    }
-    const phoneDigits = clientPhone.replace(/\D/g, '');
-    if (phoneDigits.length < 10) {
-      nextErrors.phone = lang === 'es' ? 'Escribe un teléfono válido de al menos 10 dígitos.' : 'Enter a valid phone number with at least 10 digits.';
-    }
     setErrors((prev) => ({ ...prev, ...nextErrors }));
     if (nextErrors.vehicle || nextErrors.phone) return;
 
@@ -248,34 +248,43 @@ _Hola, envío mis datos para una valoración personalizada de mi auto en José Z
     setSaveWarning(null);
     setPopupBlocked(false);
     setSent(null);
+    goToStep(1);
   };
 
-  const inputErrorClass = 'border-rose-500/70';
+  const reviewDetails = () => {
+    const nextErrors = validateQuoteContact(vehicleModel, clientPhone, lang);
+    setErrors((prev) => ({ ...prev, vehicle: nextErrors.vehicle, phone: nextErrors.phone }));
+    if (nextErrors.vehicle || nextErrors.phone) {
+      requestAnimationFrame(() => document.getElementById(`${photoInputId}-${nextErrors.vehicle ? 'vehicle' : 'phone'}`)?.focus());
+      return;
+    }
+    goToStep(3);
+  };
+  const titles = es
+    ? ['¿Qué necesita tu auto?', 'Cuéntanos los detalles.', 'Tu auto, en buenas manos.']
+    : ['What does your car need?', 'Tell us the details.', 'Your car is in good hands.'];
+  const steps = es ? ['Servicio', 'Tu vehículo', 'Tu estimado'] : ['Service', 'Your vehicle', 'Your estimate'];
 
   return (
-    <section id="cotizador" className="py-8 sm:py-12 glass-band border-b border-white/5 relative">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-            <span>{lang === 'es' ? 'Presupuesto Rápido Online' : 'Quick Online Estimate'}</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight mb-3">
-            {lang === 'es' ? 'Calcula tu Cotización al Instante' : 'Instant Repair Cost Estimator'}
-          </h2>
-          <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed">
-            {lang === 'es'
-              ? 'Elige el trabajo necesario y envía los detalles directo a nuestro WhatsApp para darte respuesta inmediata.'
-              : 'Select your needed service and send the details directly to our WhatsApp for immediate attention.'}
-          </p>
+    <section id="cotizador" className="quote-estimator" aria-labelledby={`${photoInputId}-title`}>
+      <div className="quote-layout">
+        <div className="quote-intro">
+          <span className="quote-eyebrow">{es ? 'CARROCERÍA Y PINTURA NOGALES' : 'NOGALES AUTO BODY & PAINT'}</span>
+          <h2 id={`${photoInputId}-title`}>{es ? 'Un cotizador con carácter.' : 'An estimate with character.'}</h2>
+          <p>{es ? 'Dale a tu auto el cuidado que merece. Elige tu servicio y recibe un estimado sin compromiso.' : 'Give your car the care it deserves. Choose a service and get a no-obligation estimate.'}</p>
+          <div className="quote-intro-note"><ShieldCheck aria-hidden="true" /><span>{es ? 'Tu próximo gran cambio empieza aquí.' : 'Your next great transformation starts here.'}</span></div>
         </div>
-
-        {/* Tarjeta de cristal sobre el video de fondo */}
-        <div className="relative rounded-2xl glass-panel p-4 sm:p-7 space-y-7">
-          
-          {/* Confirmation after sending */}
+        <div className="quote-device">
+          <header className="quote-topbar">
+            <button type="button" className="quote-round" disabled={step === 1 || sending} onClick={() => goToStep(step === 3 ? 2 : 1)} aria-label={es ? 'Paso anterior' : 'Previous step'}><ArrowLeft aria-hidden="true" /></button>
+            <div><span>{es ? 'CARROCERÍA Y PINTURA' : 'AUTO BODY & PAINT'}</span><strong>{es ? 'Tu cotización' : 'Your estimate'}</strong></div>
+            <span className="quote-count">0{step}</span>
+          </header>
+          <ol className="quote-progress" aria-label={es ? 'Progreso de cotización' : 'Estimate progress'}>
+            {steps.map((label, i) => <li key={label} aria-current={step === i + 1 ? 'step' : undefined} className={i < step ? 'is-active' : ''}><span className="sr-only">{i + 1}. {label}</span></li>)}
+          </ol>
+          <h3 ref={stepHeading} tabIndex={-1} className="quote-step-title">{titles[step - 1]}</h3>
+          <p className="quote-step-description">{step === 1 ? (es ? 'Elige el servicio que quieres cotizar.' : 'Choose the service you want to estimate.') : step === 2 ? (es ? 'Todo listo para revisar tu caso.' : 'Let’s get ready to review your case.') : (es ? activeService.nameEs : activeService.nameEn)}</p>
           {sent && (
             <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 sm:p-5 space-y-3" role="status">
               <div className="flex items-start gap-3">
@@ -326,126 +335,29 @@ _Hola, envío mis datos para una valoración personalizada de mi auto en José Z
             </div>
           )}
 
-          {/* Step 1: Select Service */}
-          <div>
-            <div className="flex items-center justify-between mb-3">
-              <label className="text-xs font-bold text-amber-400 uppercase tracking-wider">
-                {lang === 'es' ? '1. Selecciona el servicio a reparar' : '1. Select service needed'}
-              </label>
-              <span className="text-[11px] text-neutral-400">
-                {lang === 'es' ? 'Toca una opción' : 'Tap an option'}
-              </span>
-            </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              {services.map((s) => {
-                const isSelected = selectedService === s.id;
-                return (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => setSelectedService(s.id)}
-                    aria-pressed={isSelected}
-                    className={`p-3.5 rounded-2xl border text-left text-xs transition-all cursor-pointer relative ${
-                      isSelected
-                        ? 'svc-tile-selected font-bold ring-2 ring-[#7fb3ff]/60'
-                        : 'svc-tile'
-                    }`}
-                  >
-                    {s.badge && (
-                      <span className="absolute top-2 right-2 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500 text-neutral-950">
-                        {s.badge}
-                      </span>
-                    )}
-                    <Wrench aria-hidden="true" className="w-4 h-4 mb-2" />
-                    <div className="font-medium text-xs mt-1 leading-relaxed">
-                      {lang === 'es' ? s.nameEs : s.nameEn}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Step 2: Car model + Photos */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold text-neutral-200 uppercase tracking-wider mb-2">
-                {lang === 'es' ? '2. Tu Vehículo (Marca / Modelo / Año)' : '2. Vehicle (Make / Model / Year)'}
-              </label>
-              <input
-                type="text"
-                value={vehicleModel}
-                onChange={(e) => { setVehicleModel(e.target.value); setErrors((prev) => ({ ...prev, vehicle: undefined })); }}
-                placeholder={lang === 'es' ? 'Ej: Silverado 2021, Civic 2020...' : 'e.g. Ford F150 2021, Civic...'}
-                aria-invalid={Boolean(errors.vehicle)}
-                className={`w-full px-4 py-3 bg-[#12141c] border rounded-2xl text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-amber-500/50 transition-colors shadow-inner ${errors.vehicle ? inputErrorClass : 'border-white/10'}`}
-              />
-              {errors.vehicle && <p className="text-[11px] text-rose-400 mt-1.5">{errors.vehicle}</p>}
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-neutral-200 uppercase tracking-wider mb-2">
-                {lang === 'es' ? '3. Fotos del Golpe o Detalle (Opcional)' : '3. Photos of Damage (Optional)'}
-              </label>
-              <div className="flex items-center gap-2">
-                <label
-                  htmlFor={photoInputId}
-                  className="action-pill svc-btn"
-                >
-                  <Upload className="w-4 h-4 text-amber-500" />
-                  <span>{lang === 'es' ? 'Adjuntar Fotos del Auto' : 'Attach Vehicle Photos'}</span>
-                </label>
-                <input
-                  id={photoInputId}
-                  type="file"
-                  multiple
-                  accept="image/*"
-                  onChange={handlePhotoUpload}
-                  className="hidden"
-                />
-                {attachedPhotos.length > 0 && (
-                  <span className="text-xs text-amber-400 font-bold px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20">
-                    {attachedPhotos.length} {lang === 'es' ? 'foto(s)' : 'photo(s)'}
-                  </span>
-                )}
+          <form onSubmit={(event) => { event.preventDefault(); if (step === 1) goToStep(2); else if (step === 2) reviewDetails(); else void handleSendWhatsApp(); }} noValidate>
+            {step === 1 && <fieldset className="quote-services"><legend className="sr-only">{es ? 'Selecciona un servicio' : 'Choose a service'}</legend>
+              {services.map((service) => <button key={service.id} type="button" className={`quote-service ${selectedService === service.id ? 'is-selected' : ''}`} aria-pressed={selectedService === service.id} onClick={() => setSelectedService(service.id)}>
+                <Wrench aria-hidden="true" />
+                {selectedService === service.id && <Check aria-hidden="true" className="quote-service-check" />}
+                <span>{es ? service.nameEs : service.nameEn}</span>
+              </button>)}
+            </fieldset>}
+            {step === 2 && <div className="quote-fields">
+              <div><label htmlFor={`${photoInputId}-vehicle`}>{es ? 'Vehículo · marca, modelo y año *' : 'Vehicle · make, model and year *'}</label>
+                <div className="quote-vehicle-input"><Car aria-hidden="true" /><input id={`${photoInputId}-vehicle`} value={vehicleModel} maxLength={50} required placeholder={es ? 'Ej. Honda Civic 2020' : 'e.g. Honda Civic 2020'} aria-invalid={Boolean(errors.vehicle)} aria-describedby={errors.vehicle ? `${photoInputId}-vehicle-error` : undefined} onChange={(e) => { setVehicleModel(e.target.value); setErrors((prev) => ({ ...prev, vehicle: undefined })); }} /></div>
+                {errors.vehicle && <p id={`${photoInputId}-vehicle-error`} className="quote-error" role="alert">{errors.vehicle}</p>}
               </div>
-              {errors.photos && <p className="text-[11px] text-amber-400 mt-1.5">{errors.photos}</p>}
-            </div>
-          </div>
-
-          {/* Step 3: Optional contact details for WhatsApp */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <div>
-              <label className="block text-xs font-bold text-neutral-200 uppercase tracking-wider mb-2">
-                {lang === 'es' ? 'Tu Nombre (Para el presupuesto)' : 'Your Name'}
-              </label>
-              <input
-                type="text"
-                value={clientName}
-                onChange={(e) => setClientName(e.target.value)}
-                placeholder="Ej: Carlos Ramírez"
-                className="w-full px-4 py-2.5 bg-[#12141c] border border-white/10 rounded-xl text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-amber-500/50 transition-colors"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-neutral-200 uppercase tracking-wider mb-2">
-                {lang === 'es' ? 'Teléfono o WhatsApp' : 'Phone or WhatsApp'}
-              </label>
-              <input
-                type="tel"
-                value={clientPhone}
-                onChange={(e) => { setClientPhone(e.target.value); setErrors((prev) => ({ ...prev, phone: undefined })); }}
-                placeholder="Ej: (631) 123-4567"
-                aria-invalid={Boolean(errors.phone)}
-                className={`w-full px-4 py-2.5 bg-[#12141c] border rounded-xl text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-amber-500/50 transition-colors ${errors.phone ? inputErrorClass : 'border-white/10'}`}
-              />
-              {errors.phone && <p className="text-[11px] text-rose-400 mt-1.5">{errors.phone}</p>}
-            </div>
-          </div>
-
-          {/* Photo previews */}
+              <div><label htmlFor={`${photoInputId}-name`}>{es ? 'Tu nombre' : 'Your name'}</label><input id={`${photoInputId}-name`} autoComplete="name" value={clientName} placeholder={es ? '¿Cómo te llamas?' : 'What’s your name?'} onChange={(e) => setClientName(e.target.value)} /></div>
+              <div><label htmlFor={`${photoInputId}-phone`}>{es ? 'Teléfono o WhatsApp *' : 'Phone or WhatsApp *'}</label><input id={`${photoInputId}-phone`} type="tel" autoComplete="tel" required value={clientPhone} placeholder={es ? 'Tu número de contacto' : 'Your contact number'} aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? `${photoInputId}-phone-error` : undefined} onChange={(e) => { setClientPhone(e.target.value); setErrors((prev) => ({ ...prev, phone: undefined })); }} />
+                {errors.phone && <p id={`${photoInputId}-phone-error`} className="quote-error" role="alert">{errors.phone}</p>}
+              </div>
+              <div><div className="quote-photo-heading"><label htmlFor={photoInputId}>{es ? 'Fotos del daño' : 'Damage photos'}</label><span>{es ? 'Opcional' : 'Optional'}</span></div>
+                <label className="quote-upload" htmlFor={photoInputId}><Upload aria-hidden="true" /><span><strong>{es ? 'Adjuntar fotos' : 'Attach photos'}</strong><small>{es ? 'Hasta 3 imágenes de tu auto' : 'Up to 3 images of your car'}</small></span><span aria-hidden="true">+</span></label>
+                <input id={photoInputId} type="file" accept="image/*" multiple onChange={handlePhotoUpload} className="quote-file-input" />
+                {errors.photos && <p role="alert" className="quote-error">{errors.photos}</p>}
+              </div>
           {attachedPhotos.length > 0 && (
             <div className="flex gap-2.5 overflow-x-auto py-1">
               {attachedPhotos.map((photo, i) => (
@@ -464,49 +376,24 @@ _Hola, envío mis datos para una valoración personalizada de mi auto en José Z
             </div>
           )}
 
-          {/* Public estimate and WhatsApp contact. */}
-          <div className="pt-6 border-t border-white/5 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-            <div>
-              <div className="text-xs text-neutral-400 mb-1">
-                {lang === 'es' ? 'Rango orientativo en taller:' : 'Estimated shop price range:'}
-              </div>
-              <div className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                ${activeService.minMxn.toLocaleString()} – ${activeService.maxMxn.toLocaleString()} <span className="text-sm font-bold text-amber-400">MXN</span>
-                <span className="text-xs text-neutral-400 ml-2 font-normal">
-                  (Aprox. ${usdMin} – ${usdMax} USD)
-                </span>
-              </div>
-              <div className="text-[11px] text-neutral-400 mt-1">
-                {lang === 'es' ? 'Presupuesto sin compromiso • Incluye garantía por escrito • Precio final sujeto a revisión física del vehículo' : 'No obligation quote • Includes written warranty • Final price subject to physical inspection of the vehicle'}
-              </div>
-            </div>
 
-            <div className="flex flex-col items-stretch gap-2.5">
-              {/* WhatsApp Button */}
-              <button
-                type="button"
-                onClick={handleSendWhatsApp}
-                disabled={sending || Boolean(sent)}
-                className="action-pill action-green disabled:opacity-60 disabled:cursor-wait"
-              >
-                <MessageCircle className="w-4 h-4 fill-neutral-950" />
-                <span>
-                  {sending
-                    ? (lang === 'es' ? 'Guardando…' : 'Saving…')
-                    : (lang === 'es' ? 'Enviar por WhatsApp' : 'Send via WhatsApp')}
-                </span>
+              <p className="quote-required-note">{es ? '* Datos necesarios para tu cotización.' : '* Required for your estimate.'}</p>
+            </div>}
+            {step === 3 && <div className="quote-review">
+              <div className="quote-dial"><div><span>{es ? 'RANGO ESTIMADO' : 'ESTIMATED RANGE'}</span><strong>${activeService.minMxn.toLocaleString()}</strong><b>{es ? 'a' : 'to'} ${activeService.maxMxn.toLocaleString()} MXN</b><small>{es ? 'Precio orientativo' : 'Indicative price'}</small></div></div>
+              <p className="quote-usd">{es ? 'Aprox.' : 'Approx.'} ${usdMin} – ${usdMax} USD</p>
+              <div className="quote-assurances"><p><Check aria-hidden="true" />{es ? 'Presupuesto sin compromiso' : 'No-obligation estimate'}</p><p><ShieldCheck aria-hidden="true" />{es ? 'Garantía por escrito' : 'Written warranty'}</p></div>
+              <p className="quote-disclaimer">{es ? 'Precio final sujeto a revisión física del vehículo.' : 'Final price subject to physical inspection of the vehicle.'}</p>
+              <div className="quote-review-details"><Car aria-hidden="true" /><span>{vehicleModel}<small>{clientPhone} · {attachedPhotos.length} {es ? 'foto(s)' : 'photo(s)'}</small></span><button type="button" disabled={sending} onClick={() => goToStep(2)}>{es ? 'Editar' : 'Edit'}</button></div>
+            </div>}
+            <footer className="quote-step-footer">
+              <p>0{step} / {steps[step - 1]}</p>
+              <button type="submit" className="quote-primary" disabled={sending || (step === 3 && Boolean(sent))}>
+                <span>{step === 1 ? (es ? 'Continuar' : 'Continue') : step === 2 ? (es ? 'Ver mi estimado' : 'See my estimate') : sending ? (es ? 'Guardando…' : 'Saving…') : sent ? (es ? 'Solicitud enviada' : 'Request sent') : (es ? 'Enviar por WhatsApp' : 'Send via WhatsApp')}</span>{step === 3 ? <MessageCircle aria-hidden="true" /> : <ArrowRight aria-hidden="true" />}
               </button>
-              {saveWarning && !sent && (
-                <div className="flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-200">
-                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
-                  <span>{saveWarning}</span>
-                </div>
-              )}
-            </div>
-          </div>
-
+            </footer>
+          </form>
         </div>
-
       </div>
     </section>
   );
