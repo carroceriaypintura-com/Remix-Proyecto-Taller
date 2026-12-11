@@ -14,8 +14,9 @@ export default function AdminAccess() {
     robots.content = 'noindex, nofollow';
     document.head.appendChild(robots);
     // Si se vuelve de Google por redirección, aquí se recoge el error.
-    consumeRedirectResult().catch(() => {
-      setError('No se pudo iniciar sesión. Intenta nuevamente.');
+    consumeRedirectResult().catch((err: unknown) => {
+      const code = (err as { code?: string })?.code;
+      setError(`No se pudo iniciar sesión. Intenta nuevamente.${code ? ` (${code})` : ''}`);
     });
     let generation = 0;
     const stop = onIdTokenChanged(auth, async user => {
@@ -35,7 +36,10 @@ export default function AdminAccess() {
   async function signIn() {
     setError('');
     try { await loginWithGoogle(); }
-    catch { setError('No se pudo iniciar sesión. Intenta nuevamente.'); }
+    catch (err) {
+      const code = (err as { code?: string })?.code;
+      setError(`No se pudo iniciar sesión. Intenta nuevamente.${code ? ` (${code})` : ''}`);
+    }
   }
 
   return (
