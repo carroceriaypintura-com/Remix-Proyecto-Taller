@@ -4,6 +4,8 @@ import {
   FacebookAuthProvider,
   GoogleAuthProvider,
   signInWithRedirect,
+  signInWithPopup,
+  AuthProvider,
   getRedirectResult,
   signOut,
   onAuthStateChanged,
@@ -148,23 +150,35 @@ export interface StoredWhatsappMessage {
 // Google Auth Helpers
 // El inicio es por redirección (no por ventana emergente): en el celular la
 // ventana emergente se quedaba en blanco y se cerraba sola sin dejar entrar.
-export async function loginWithGoogle(): Promise<void> {
+// El authDomain (firebaseapp.com) es distinto al dominio del sitio, y los
+// navegadores modernos bloquean el almacenamiento entre dominios que
+// signInWithRedirect necesita: la redirección vuelve sin sesión. La ventana
+// emergente no depende de ese almacenamiento; solo si el navegador la
+// bloquea se cae a redirección como último recurso.
+async function loginWithProvider(provider: AuthProvider): Promise<void> {
   try {
-    await signInWithRedirect(auth, googleProvider);
+    await signInWithPopup(auth, provider);
   } catch (err) {
-    console.error('Google Sign In error:', err);
+    const code = (err as { code?: string })?.code;
+    if (
+      code === 'auth/popup-blocked' ||
+      code === 'auth/operation-not-supported-in-this-environment'
+    ) {
+      await signInWithRedirect(auth, provider);
+      return;
+    }
+    console.error('Sign In error:', err);
     throw err;
   }
 }
 
+export async function loginWithGoogle(): Promise<void> {
+  await loginWithProvider(googleProvider);
+}
+
 // Facebook Auth Helpers (for public reviews; same Firebase project as Google login)
 export async function loginWithFacebook(): Promise<void> {
-  try {
-    await signInWithRedirect(auth, facebookProvider);
-  } catch (err) {
-    console.error('Facebook Sign In error:', err);
-    throw err;
-  }
+  await loginWithProvider(facebookProvider);
 }
 
 // Lee el resultado del inicio por redirección cuando la página vuelve a
