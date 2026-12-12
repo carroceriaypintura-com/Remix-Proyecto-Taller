@@ -5,6 +5,7 @@ import {
   GoogleAuthProvider,
   signInWithRedirect,
   signInWithPopup,
+  signInWithEmailAndPassword,
   AuthProvider,
   getRedirectResult,
   signOut,
@@ -24,7 +25,7 @@ import {
   serverTimestamp,
   getDocFromServer,
 } from 'firebase/firestore';
-import { isVerifiedOwner, canUseAdministration } from './adminPolicy';
+import { isOwner, canUseAdministration } from './adminPolicy';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 // Initialize Firebase App
@@ -176,6 +177,14 @@ export async function loginWithGoogle(): Promise<void> {
   await loginWithProvider(googleProvider);
 }
 
+// Puerta de correo y contraseña del panel: el inicio con Google falla
+// antes de abrir el selector (auth/internal-error), así que el dueño
+// entra con su correo del taller y una contraseña creada en la consola
+// de Firebase. No hay registro público: solo inicia sesión.
+export async function loginWithEmail(email: string, password: string): Promise<void> {
+  await signInWithEmailAndPassword(auth, email.trim(), password);
+}
+
 // Facebook Auth Helpers (for public reviews; same Firebase project as Google login)
 export async function loginWithFacebook(): Promise<void> {
   await loginWithProvider(facebookProvider);
@@ -205,8 +214,8 @@ export async function logoutUser(): Promise<void> {
 // UI checks improve behavior; deployed Firestore rules remain the security boundary.
 export async function requireAdministrator(): Promise<User> {
   const user = auth.currentUser;
-  if (!user || !user.emailVerified) throw new Error('Acceso no autorizado.');
-  if (isVerifiedOwner(user)) return user;
+  if (!user) throw new Error('Acceso no autorizado.');
+  if (isOwner(user)) return user;
   const membership = await getDocFromServer(doc(db, 'admins', user.uid));
   if (auth.currentUser?.uid !== user.uid || !canUseAdministration(user, membership.exists())) {
     throw new Error('Acceso no autorizado.');
