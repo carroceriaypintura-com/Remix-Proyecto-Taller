@@ -5,7 +5,6 @@ import {
   GoogleAuthProvider,
   signInWithRedirect,
   signInWithPopup,
-  signInWithEmailAndPassword,
   AuthProvider,
   getRedirectResult,
   signOut,
@@ -17,15 +16,11 @@ import {
   doc,
   collection,
   setDoc,
-  deleteDoc,
   onSnapshot,
   query,
   orderBy,
-  updateDoc,
   serverTimestamp,
-  getDocFromServer,
 } from 'firebase/firestore';
-import { isOwner, canUseAdministration } from './adminPolicy';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 // Initialize Firebase App
@@ -97,33 +92,6 @@ export function handleFirestoreError(
 }
 
 // Data Types
-export interface StoredQuote {
-  id: string;
-  clientName: string;
-  clientPhone: string;
-  clientEmail?: string;
-  vehicleMake: string;
-  vehicleModel: string;
-  vehicleYear: string;
-  serviceType: string;
-  description: string;
-  estimatedRange: string;
-  status: 'recibida' | 'en_revision' | 'presupuestada' | 'en_taller' | 'entregada';
-  userId: string;
-  adminNotes?: string;
-  // Fotos adjuntas desde el cotizador web (hallazgos 2.1 y 2.2): se
-  // guardan junto con la cotización porque el proyecto no tiene
-  // Firebase Storage activado. `photoUrls` queda reservado para cuando
-  // las fotos vivan en un alojamiento con URL pública.
-  photoUrls?: string[];
-  photoData?: string[];
-  photoCount?: number;
-  photoStorage?: 'inline' | 'none';
-  source?: string;
-  createdAt: any;
-  updatedAt: any;
-}
-
 export interface StoredReview {
   id: string;
   authorName: string;
@@ -132,20 +100,6 @@ export interface StoredReview {
   vehicle?: string;
   userId: string;
   createdAt: any;
-}
-
-// Mensaje entrante de WhatsApp guardado por el webhook de Meta.
-// `timestamp` es la hora del mensaje según Meta (segundos desde epoch);
-// `receivedAt` es cuando lo guardó el servidor.
-export interface StoredWhatsappMessage {
-  id: string;
-  wamid: string;
-  from: string;
-  type: string;
-  text: string;
-  timestamp: number;
-  status: 'nuevo' | 'leido' | 'contestado';
-  receivedAt: any;
 }
 
 // Google Auth Helpers
@@ -177,14 +131,6 @@ export async function loginWithGoogle(): Promise<void> {
   await loginWithProvider(googleProvider);
 }
 
-// Puerta de correo y contraseña del panel: el inicio con Google falla
-// antes de abrir el selector (auth/internal-error), así que el dueño
-// entra con su correo del taller y una contraseña creada en la consola
-// de Firebase. No hay registro público: solo inicia sesión.
-export async function loginWithEmail(email: string, password: string): Promise<void> {
-  await signInWithEmailAndPassword(auth, email.trim(), password);
-}
-
 // Facebook Auth Helpers (for public reviews; same Firebase project as Google login)
 export async function loginWithFacebook(): Promise<void> {
   await loginWithProvider(facebookProvider);
@@ -209,105 +155,6 @@ export function onAuthChange(callback: (user: User | null) => void): () => void 
 
 export async function logoutUser(): Promise<void> {
   await signOut(auth);
-}
-
-// UI checks improve behavior; deployed Firestore rules remain the security boundary.
-export async function requireAdministrator(): Promise<User> {
-  const user = auth.currentUser;
-  if (!user) throw new Error('Acceso no autorizado.');
-  if (isOwner(user)) return user;
-  const membership = await getDocFromServer(doc(db, 'admins', user.uid));
-  if (auth.currentUser?.uid !== user.uid || !canUseAdministration(user, membership.exists())) {
-    throw new Error('Acceso no autorizado.');
-  }
-  return user;
-}
-
-// Quotes Service
-export async function saveQuote(quote: Omit<StoredQuote, 'id' | 'createdAt' | 'updatedAt'>): Promise<string> {
-  await requireAdministrator();
-  const quoteId = 'cot-' + Date.now().toString(36) + '-' + Math.random().toString(36).substring(2, 6);
-  const path = `quotes/${quoteId}`;
-  try {
-    const quoteRef = doc(db, 'quotes', quoteId);
-    await setDoc(quoteRef, {
-      ...quote,
-      id: quoteId,
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
-    });
-    return quoteId;
-  } catch (error) {
-    handleFirestoreError(error, OperationType.CREATE, path);
-  }
-}
-
-export function subscribeToQuotes(onData: (quotes: StoredQuote[]) => void, onError?: (err: Error) => void) {
-  let disposed = false;
-  let unsubscribe = () => {};
-  requireAdministrator().then(() => {
-    if (disposed) return;
-    unsubscribe = onSnapshot(
-      query(collection(db, 'quotes'), orderBy('createdAt', 'desc')),
-      snapshot => onData(snapshot.docs.map(item => item.data() as StoredQuote)),
-      error => onError?.(error)
-    );
-  }).catch(error => { if (!disposed) { onData([]); onError?.(error); } });
-  return () => { disposed = true; unsubscribe(); };
-}
-
-export async function updateQuoteStatus(quoteId: string, newStatus: StoredQuote['status'], adminNotes?: string) {
-  await requireAdministrator();
-  const path = `quotes/${quoteId}`;
-  try {
-    const updatePayload: Record<string, any> = {
-      status: newStatus,
-      updatedAt: serverTimestamp(),
-    };
-    if (adminNotes !== undefined) updatePayload.adminNotes = adminNotes;
-    await updateDoc(doc(db, 'quotes', quoteId), updatePayload);
-  } catch (error) {
-    handleFirestoreError(error, OperationType.UPDATE, path);
-  }
-}
-
-// Borrar una cotización (solo admin). Sirve para quitar solicitudes de
-// prueba o spam del panel.
-export async function deleteQuote(quoteId: string) {
-  await requireAdministrator();
-  const path = `quotes/${quoteId}`;
-  try {
-    await deleteDoc(doc(db, 'quotes', quoteId));
-  } catch (error) {
-    handleFirestoreError(error, OperationType.DELETE, path);
-  }
-}
-
-export function subscribeToWhatsappMessages(onData: (messages: StoredWhatsappMessage[]) => void, onError?: (err: Error) => void) {
-  let disposed = false;
-  let unsubscribe = () => {};
-  requireAdministrator().then(() => {
-    if (disposed) return;
-    unsubscribe = onSnapshot(
-      query(collection(db, 'whatsapp_messages'), orderBy('timestamp', 'desc')),
-      snapshot => onData(snapshot.docs.map(item => item.data() as StoredWhatsappMessage)),
-      error => onError?.(error)
-    );
-  }).catch(error => { if (!disposed) { onData([]); onError?.(error); } });
-  return () => { disposed = true; unsubscribe(); };
-}
-
-export async function updateWhatsappMessageStatus(messageId: string, newStatus: StoredWhatsappMessage['status']) {
-  await requireAdministrator();
-  const path = `whatsapp_messages/${messageId}`;
-  try {
-    await updateDoc(doc(db, 'whatsapp_messages', messageId), {
-      status: newStatus,
-      updatedAt: serverTimestamp(),
-    });
-  } catch (error) {
-    handleFirestoreError(error, OperationType.UPDATE, path);
-  }
 }
 
 // Reviews Service
@@ -346,14 +193,9 @@ export function subscribeToReviews(onData: (reviews: StoredReview[]) => void, on
   );
 }
 
-// ---- Herramientas del administrador (/administracion) ----
-// Fotos y videos de la galería y el contenido editable del sitio
-// (servicios, precios y horario) viven en colecciones propias. Solo el
-// admin puede escribir; la lectura es pública porque el sitio las
-// muestra. Las reglas de Firestore son el límite real de seguridad;
-// requireAdministrator() es solo una comprobación previa en la interfaz.
-// Mientras las reglas nuevas no estén publicadas en la consola de
-// Firebase, estas escrituras fallan con permiso denegado.
+// Contenido del sitio guardado en Firestore (servicios, precios y
+// horario). La lectura es pública porque el sitio lo muestra; si no
+// hay nada guardado se usan los valores fijos de content.ts.
 
 export interface ServiceOverride {
   // Id del servicio al que aplica: el número de SERVICES_LIST ('01'..'07')
@@ -375,132 +217,4 @@ export interface SiteContentOverride {
   hoursWeekday?: string;
   hoursDetailing?: string;
   updatedAt?: any;
-}
-
-export interface StoredGalleryPhoto {
-  id: string;
-  imageData: string;
-  title: string;
-  createdAt: any;
-  createdBy?: string;
-}
-
-export async function saveGalleryPhoto(imageData: string, title: string): Promise<string> {
-  const user = await requireAdministrator();
-  const photoId = 'gal-' + Date.now().toString(36) + '-' + Math.random().toString(36).substring(2, 6);
-  const path = `gallery_photos/${photoId}`;
-  try {
-    await setDoc(doc(db, 'gallery_photos', photoId), {
-      id: photoId,
-      imageData,
-      title,
-      createdAt: serverTimestamp(),
-      createdBy: user.email ?? user.uid,
-    });
-    return photoId;
-  } catch (error) {
-    handleFirestoreError(error, OperationType.CREATE, path);
-  }
-}
-
-export async function deleteGalleryPhoto(photoId: string) {
-  await requireAdministrator();
-  const path = `gallery_photos/${photoId}`;
-  try {
-    await deleteDoc(doc(db, 'gallery_photos', photoId));
-  } catch (error) {
-    handleFirestoreError(error, OperationType.DELETE, path);
-  }
-}
-
-export function subscribeToGalleryPhotosAdmin(onData: (photos: StoredGalleryPhoto[]) => void, onError?: (err: Error) => void) {
-  let disposed = false;
-  let unsubscribe = () => {};
-  requireAdministrator().then(() => {
-    if (disposed) return;
-    unsubscribe = onSnapshot(
-      query(collection(db, 'gallery_photos'), orderBy('createdAt', 'desc')),
-      snapshot => onData(snapshot.docs.map(item => item.data() as StoredGalleryPhoto)),
-      error => onError?.(error)
-    );
-  }).catch(error => { if (!disposed) { onData([]); onError?.(error); } });
-  return () => { disposed = true; unsubscribe(); };
-}
-
-export interface StoredWorkshopVideo {
-  id: string;
-  url: string;
-  title: string;
-  createdAt: any;
-  createdBy?: string;
-}
-
-export async function saveWorkshopVideo(url: string, title: string): Promise<string> {
-  const user = await requireAdministrator();
-  const videoId = 'vid-' + Date.now().toString(36) + '-' + Math.random().toString(36).substring(2, 6);
-  const path = `workshop_videos/${videoId}`;
-  try {
-    await setDoc(doc(db, 'workshop_videos', videoId), {
-      id: videoId,
-      url,
-      title,
-      createdAt: serverTimestamp(),
-      createdBy: user.email ?? user.uid,
-    });
-    return videoId;
-  } catch (error) {
-    handleFirestoreError(error, OperationType.CREATE, path);
-  }
-}
-
-export async function deleteWorkshopVideo(videoId: string) {
-  await requireAdministrator();
-  const path = `workshop_videos/${videoId}`;
-  try {
-    await deleteDoc(doc(db, 'workshop_videos', videoId));
-  } catch (error) {
-    handleFirestoreError(error, OperationType.DELETE, path);
-  }
-}
-
-export function subscribeToWorkshopVideosAdmin(onData: (videos: StoredWorkshopVideo[]) => void, onError?: (err: Error) => void) {
-  let disposed = false;
-  let unsubscribe = () => {};
-  requireAdministrator().then(() => {
-    if (disposed) return;
-    unsubscribe = onSnapshot(
-      query(collection(db, 'workshop_videos'), orderBy('createdAt', 'desc')),
-      snapshot => onData(snapshot.docs.map(item => item.data() as StoredWorkshopVideo)),
-      error => onError?.(error)
-    );
-  }).catch(error => { if (!disposed) { onData([]); onError?.(error); } });
-  return () => { disposed = true; unsubscribe(); };
-}
-
-// Guarda el contenido editable del sitio (servicios, precios y horario)
-// en un solo documento: site_content/general. Solo se guardan los valores
-// que difieren de los fijos de content.ts.
-export async function saveSiteContent(data: Omit<SiteContentOverride, 'updatedAt'>): Promise<void> {
-  await requireAdministrator();
-  const path = 'site_content/general';
-  try {
-    await setDoc(doc(db, 'site_content', 'general'), {
-      ...data,
-      updatedAt: serverTimestamp(),
-    });
-  } catch (error) {
-    handleFirestoreError(error, OperationType.WRITE, path);
-  }
-}
-
-// Borra el documento de contenido editable: el sitio vuelve a mostrar
-// los valores fijos de content.ts.
-export async function deleteSiteContent(): Promise<void> {
-  await requireAdministrator();
-  const path = 'site_content/general';
-  try {
-    await deleteDoc(doc(db, 'site_content', 'general'));
-  } catch (error) {
-    handleFirestoreError(error, OperationType.DELETE, path);
-  }
 }

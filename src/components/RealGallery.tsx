@@ -3,20 +3,19 @@ import { createPortal } from 'react-dom';
 import { Images, X, ChevronLeft, ChevronRight, MessageCircle, ZoomIn } from 'lucide-react';
 import { Language } from '../types';
 import { REAL_WORK_PHOTOS, BUSINESS_INFO } from '../data/content';
-import { subscribeToGalleryPhotos, AdminGalleryPhoto } from '../lib/siteContent';
+import { subscribeToGalleryPhotos, StoredGalleryPhoto } from '../lib/siteContent';
 
 export default function RealGallery({ lang }: { lang: Language }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<number | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  // Fotos agregadas por el admin desde el panel (site_content no; colección
-  // gallery_photos). Si la lectura falla o no hay nada, la galería muestra
+  // Fotos guardadas en Firestore (colección gallery_photos). Si la lectura falla o no hay nada, la galería muestra
   // solo las fotos fijas, sin errores.
-  const [adminPhotos, setAdminPhotos] = useState<AdminGalleryPhoto[]>([]);
-  useEffect(() => subscribeToGalleryPhotos(setAdminPhotos), []);
+  const [extraPhotos, setExtraPhotos] = useState<StoredGalleryPhoto[]>([]);
+  useEffect(() => subscribeToGalleryPhotos(setExtraPhotos), []);
   const allPhotos = [
-    ...adminPhotos.map((p) => ({
-      id: `admin-${p.id}`,
+    ...extraPhotos.map((p) => ({
+      id: `stored-${p.id}`,
       src: p.imageData,
       title: p.title || 'Foto del taller',
       titleEn: p.title || 'Workshop photo',

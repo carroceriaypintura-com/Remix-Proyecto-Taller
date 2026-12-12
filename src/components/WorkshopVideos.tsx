@@ -3,18 +3,18 @@ import { createPortal } from 'react-dom';
 import { Play, X, Film } from 'lucide-react';
 import { Language } from '../types';
 import { WORKSHOP_VIDEOS } from '../data/content';
-import { subscribeToWorkshopVideos, AdminWorkshopVideo } from '../lib/siteContent';
+import { subscribeToWorkshopVideos, StoredWorkshopVideo } from '../lib/siteContent';
 
 export default function WorkshopVideos({ lang }: { lang: Language }) {
-  // Videos agregados por el admin desde el panel (colección workshop_videos).
+  // Videos guardados en Firestore (colección workshop_videos).
   // Si la lectura falla o no hay nada, se muestran solo los videos fijos.
-  const [adminVideos, setAdminVideos] = useState<AdminWorkshopVideo[]>([]);
+  const [extraVideos, setExtraVideos] = useState<StoredWorkshopVideo[]>([]);
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => subscribeToWorkshopVideos(setAdminVideos), []);
+  useEffect(() => subscribeToWorkshopVideos(setExtraVideos), []);
   const videos = [
-    ...adminVideos.map((v) => ({
-      id: `admin-${v.id}`,
+    ...extraVideos.map((v) => ({
+      id: `stored-${v.id}`,
       src: v.url,
       title: v.title || 'Video del taller',
       titleEn: v.title || 'Workshop video',

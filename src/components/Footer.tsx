@@ -1,4 +1,4 @@
-import { Wrench, Images, Calculator, MapPin, MessageCircle, Lock } from 'lucide-react';
+import { Wrench, Images, Calculator, MapPin, MessageCircle } from 'lucide-react';
 import { Language } from '../types';
 import { BUSINESS_INFO } from '../data/content';
 
@@ -63,13 +63,6 @@ export default function Footer({ lang }: FooterProps) {
               className="action-pill svc-btn"
             >
               <MessageCircle aria-hidden="true" />WhatsApp
-            </a>
-            <a
-              href="/administracion"
-              className="action-pill svc-btn"
-            >
-              <Lock aria-hidden="true" />
-              {lang === 'es' ? 'Administración' : 'Admin'}
             </a>
           </div>
         </div>
